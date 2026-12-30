@@ -6,29 +6,32 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading code from GitHub'
+                echo 'Downloading source code'
                 checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building HTML application'
-                sh 'ls -la'
+                echo 'Building Docker image'
+                sh 'docker build -t my-html-app:v1 .'
             }
         }
 
-        stage('Test') {
+        stage('Run Docker Container') {
             steps {
-                echo 'Testing application'
+                echo 'Starting Docker container'
 
-                sh 'test -f index.html && echo "HTML file found successfully"'
+                sh 'docker rm -f my-html-container || true'
+
+                sh 'docker run -d --name my-html-container -p 8081:80 my-html-app:v1'
             }
         }
 
-        stage('Deploy') {
+        stage('Verify Deployment') {
             steps {
-                echo 'Application is ready for deployment'
+                sh 'docker ps'
+                echo 'Docker application deployed successfully'
             }
         }
     }
