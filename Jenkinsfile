@@ -14,7 +14,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building HTML application'
-                bat 'dir'
+                sh 'ls -la'
             }
         }
 
@@ -22,7 +22,7 @@ pipeline {
             steps {
                 echo 'Testing application'
 
-                bat 'if exist index.html (echo HTML file found) else (exit /b 1)'
+                sh 'test -f index.html && echo "HTML file found successfully"'
             }
         }
 
