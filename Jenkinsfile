@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -12,19 +13,22 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building application'
+                echo 'Building HTML application'
+                bat 'dir'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Testing application'
+
+                bat 'if exist index.html (echo HTML file found) else (exit /b 1)'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying application'
+                echo 'Application is ready for deployment'
             }
         }
     }
